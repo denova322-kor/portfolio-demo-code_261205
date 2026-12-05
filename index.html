@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5P3ZQCMV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080F22" />
+    <meta name="description" content="MoviePick" />
+    <title>MoviePick — 영화 검색</title>
+    <link rel="icon" href="assets/icons/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <div id="app">
+      <a class="skip-link" href="#results">검색 결과로 건너뛰기</a>
+      <header class="header">
+        <div class="container header__inner">
+          <a class="logo" href="#hero" aria-label="MoviePick 홈">
+            <svg class="logo__mark" viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="24" height="24" rx="7" fill="#00E5FF" />
+              <path d="M10 8.2v7.6L16.5 12 10 8.2Z" fill="#080F22" />
+            </svg>
+            MoviePick
+          </a>
+          <nav class="gnav" aria-label="주요 메뉴">
+            <button type="button" data-action="nav" data-value="home">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              홈
+            </button>
+            <button
+              type="button"
+              data-action="nav"
+              data-value="search"
+              aria-current="page"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M16 16l4 4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              검색
+            </button>
+            <button type="button" data-action="nav" data-value="explore">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect
+                  x="4"
+                  y="4"
+                  width="6.5"
+                  height="6.5"
+                  rx="1.2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="13.5"
+                  y="4"
+                  width="6.5"
+                  height="6.5"
+                  rx="1.2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="4"
+                  y="13.5"
+                  width="6.5"
+                  height="6.5"
+                  rx="1.2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <rect
+                  x="13.5"
+                  y="13.5"
+                  width="6.5"
+                  height="6.5"
+                  rx="1.2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+              </svg>
+              탐색
+            </button>
+            <button type="button" data-action="nav" data-value="saved">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.5L6 20V5a1 1 0 0 1 1-1Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              저장함
+            </button>
+            <button type="button" data-action="nav" data-value="account">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle
+                  cx="12"
+                  cy="8"
+                  r="3"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M6 19c1.3-2.6 3.1-3.8 6-3.8S16.7 16.4 18 19"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              마이
+            </button>
+          </nav>
+          <button
+            type="button"
+            class="header__login"
+            data-action="open-account"
+          >
+            로그인
+          </button>
+        </div>
+      </header>
+
+      <main class="main">
+        <h1 class="sr-only">MoviePick 영화 검색</h1>
+        <div class="container">
+          <section class="hero" id="hero" aria-labelledby="hero-title">
+            <div class="hero__fallback" aria-hidden="true"></div>
+            <img
+              class="hero__image"
+              src="assets/images/hero.svg"
+              alt=""
+              width="1600"
+              height="640"
+            />
+            <div class="hero__content">
+              <p class="hero__kicker">A FILM BY CHRISTOPHER NOLAN</p>
+              <h2 class="hero__title" id="hero-title">THE ODYSSEY</h2>
+              <p class="hero__date">07.17.26</p>
+              <p class="hero__tag">SHOT ENTIRELY WITH IMAX FILM CAMERAS</p>
+            </div>
+          </section>
+
+          <section class="search-block" aria-label="영화 검색">
+            <form id="search-form" class="search" role="search">
+              <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M16 16l4 4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <label class="sr-only" for="search-input">영화 제목 검색</label>
+              <input
+                id="search-input"
+                class="search__input"
+                type="search"
+                placeholder="영화 제목을 검색하세요"
+                autocomplete="off"
+                enterkeyhint="search"
+              />
+              <button
+                type="button"
+                id="search-clear"
+                class="search__clear"
+                data-action="clear-search"
+                aria-label="검색어 지우기"
+                hidden
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M6 6l12 12M18 6 6 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </form>
+            <div
+              id="category-tabs"
+              class="tabs"
+              role="tablist"
+              aria-label="콘텐츠 분류"
+            >
+              <button
+                type="button"
+                class="tab"
+                id="tab-all"
+                role="tab"
+                aria-selected="false"
+                aria-controls="results"
+                tabindex="-1"
+                data-action="category"
+                data-value="all"
+              >
+                전체
+              </button>
+              <button
+                type="button"
+                class="tab"
+                id="tab-movie"
+                role="tab"
+                aria-selected="true"
+                aria-controls="results"
+                data-action="category"
+                data-value="movie"
+              >
+                영화
+              </button>
+              <button
+                type="button"
+                class="tab"
+                id="tab-person"
+                role="tab"
+                aria-selected="false"
+                aria-controls="results"
+                tabindex="-1"
+                data-action="category"
+                data-value="person"
+              >
+                인물
+              </button>
+              <button
+                type="button"
+                class="tab"
+                id="tab-collection"
+                role="tab"
+                aria-selected="false"
+                aria-controls="results"
+                tabindex="-1"
+                data-action="category"
+                data-value="collection"
+              >
+                컬렉션
+              </button>
+            </div>
+          </section>
+
+          <div class="workspace">
+            <aside
+              id="desktop-filter"
+              class="filter-panel"
+              aria-labelledby="desktop-filter-title"
+              hidden
+            >
+              <h2 id="desktop-filter-title" class="filter-panel__title">
+                필터
+              </h2>
+              <div data-filter-mount="desktop"></div>
+              <div class="filter-actions">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-action="reset"
+                >
+                  초기화
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-action="apply"
+                >
+                  적용하기
+                </button>
+              </div>
+            </aside>
+
+            <section
+              id="results"
+              class="results"
+              role="tabpanel"
+              aria-labelledby="tab-movie"
+            >
+              <div class="results__head">
+                <h2 id="result-count" class="results__count" aria-live="polite">
+                  영화 (0)
+                </h2>
+                <div class="results__tools">
+                  <label class="sort">
+                    <span class="sr-only" for="sort-select">정렬</span>
+                    <select id="sort-select" class="sort__select">
+                      <option value="rating-desc">평점 높은 순</option>
+                      <option value="rating-asc">평점 낮은 순</option>
+                      <option value="year-desc">최신 개봉 순</option>
+                      <option value="title-asc">제목순</option>
+                    </select>
+                  </label>
+                  <button
+                    type="button"
+                    id="filter-toggle"
+                    class="filter-toggle"
+                    data-action="open-filter"
+                    aria-expanded="false"
+                    aria-controls="desktop-filter"
+                  >
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M4 6h16l-6.2 7.1V19l-3.6 1.6v-7.5L4 6Z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span>필터</span>
+                  </button>
+                </div>
+              </div>
+              <div id="applied" class="applied" hidden>
+                <p class="applied__label">적용된 검색 조건</p>
+                <div id="applied-chips" class="applied__chips"></div>
+              </div>
+              <div id="movie-grid" class="movie-grid"></div>
+              <div id="empty-state" class="empty" hidden>
+                <p id="empty-title" class="empty__title">
+                  검색 결과가 없습니다
+                </p>
+                <p id="empty-desc" class="empty__desc"></p>
+                <button
+                  type="button"
+                  id="empty-reset"
+                  class="btn btn-primary"
+                  data-action="reset-all"
+                >
+                  검색과 필터 초기화
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="container">
+          <p class="footer__brand">MoviePick</p>
+          <p>
+            이 페이지는 MoviePick TO-BE 검색 화면의 프론트엔드 데모입니다. 영화
+            제목·연도·장르·상영시간은 공개된 작품 정보를 바탕으로 했고, 평점과
+            참여 수는 5점 척도 예시입니다.
+          </p>
+        </div>
+      </footer>
+
+      <nav class="bottom-nav" aria-label="모바일 메뉴">
+        <button
+          type="button"
+          class="bottom-nav__item"
+          data-action="nav"
+          data-value="home"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          홈
+        </button>
+        <button
+          type="button"
+          class="bottom-nav__item"
+          data-action="nav"
+          data-value="search"
+          aria-current="page"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle
+              cx="11"
+              cy="11"
+              r="6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <path
+              d="M16 16l4 4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          검색
+        </button>
+        <button
+          type="button"
+          class="bottom-nav__item"
+          data-action="nav"
+          data-value="explore"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect
+              x="4"
+              y="4"
+              width="6.5"
+              height="6.5"
+              rx="1.2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <rect
+              x="13.5"
+              y="4"
+              width="6.5"
+              height="6.5"
+              rx="1.2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <rect
+              x="4"
+              y="13.5"
+              width="6.5"
+              height="6.5"
+              rx="1.2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <rect
+              x="13.5"
+              y="13.5"
+              width="6.5"
+              height="6.5"
+              rx="1.2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+          </svg>
+          탐색
+        </button>
+        <button
+          type="button"
+          class="bottom-nav__item"
+          data-action="nav"
+          data-value="saved"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.5L6 20V5a1 1 0 0 1 1-1Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          저장함
+        </button>
+        <button
+          type="button"
+          class="bottom-nav__item"
+          data-action="nav"
+          data-value="account"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle
+              cx="12"
+              cy="8"
+              r="3"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <path
+              d="M6 19c1.3-2.6 3.1-3.8 6-3.8S16.7 16.4 18 19"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          마이
+        </button>
+      </nav>
+    </div>
+
+    <div id="filter-overlay" class="filter-overlay" hidden>
+      <div
+        class="filter-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mobile-filter-title"
+      >
+        <div class="filter-sheet__head">
+          <h2 id="mobile-filter-title" class="filter-sheet__title">필터</h2>
+          <button
+            type="button"
+            class="filter-sheet__close"
+            data-action="close-filter"
+            aria-label="필터 닫기"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 6l12 12M18 6 6 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="filter-sheet__body" data-filter-mount="mobile"></div>
+        <div class="filter-sheet__foot">
+          <button type="button" class="btn btn-secondary" data-action="reset">
+            초기화
+          </button>
+          <button type="button" class="btn btn-primary" data-action="apply">
+            적용하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="detail-dialog" aria-labelledby="detail-title"></dialog>
+    <dialog id="account-dialog" aria-labelledby="account-title">
+      <div class="account">
+        <h2 id="account-title" class="account__title">마이</h2>
+        <p>
+          이 데모는 로그인과 결제를 제공하지 않습니다. 즐겨찾기는 이 브라우저의
+          localStorage에만 저장됩니다.
+        </p>
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-action="close-account"
+        >
+          닫기
+        </button>
+      </div>
+    </dialog>
+
+    <noscript>
+      <p>영화 목록을 보려면 JavaScript를 켜 주세요.</p>
+    </noscript>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
